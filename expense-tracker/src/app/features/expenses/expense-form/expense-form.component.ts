@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { Subject, takeUntil } from 'rxjs';
 import { ExpenseService } from '@core/services';
 import { Expense, EXPENSE_CATEGORIES } from '@core/models';
@@ -23,7 +24,8 @@ export class ExpenseFormComponent implements OnInit, OnDestroy {
     private fb: FormBuilder,
     private expenseService: ExpenseService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private translate: TranslateService
   ) {}
 
   ngOnInit(): void {
@@ -116,26 +118,21 @@ export class ExpenseFormComponent implements OnInit, OnDestroy {
     const field = this.expenseForm.get(fieldName);
     if (!field || !field.errors) return '';
 
-    if (field.errors['required']) return `${this.getFieldLabel(fieldName)} is required`;
+    const fieldLabel = this.translate.instant('FORM.' + fieldName.toUpperCase() + '_LABEL');
+
+    if (field.errors['required']) {
+      return this.translate.instant('VALIDATION.REQUIRED', { field: fieldLabel });
+    }
     if (field.errors['minlength']) {
-      return `${this.getFieldLabel(fieldName)} must be at least ${field.errors['minlength'].requiredLength} characters`;
+      return this.translate.instant('VALIDATION.MIN_LENGTH', { 
+        field: fieldLabel, 
+        length: field.errors['minlength'].requiredLength 
+      });
     }
     if (field.errors['min']) {
-      return `${this.getFieldLabel(fieldName)} must be greater than 0`;
+      return this.translate.instant('VALIDATION.MIN_VALUE', { field: fieldLabel });
     }
 
-    return 'Invalid value';
-  }
-
-  private getFieldLabel(fieldName: string): string {
-    const labels: Record<string, string> = {
-      title: 'Title',
-      category: 'Category',
-      amount: 'Amount',
-      date: 'Date',
-      note: 'Note'
-    };
-    return labels[fieldName] || fieldName;
+    return this.translate.instant('VALIDATION.INVALID');
   }
 }
-

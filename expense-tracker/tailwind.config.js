@@ -35,8 +35,9 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['Outfit', 'system-ui', 'sans-serif'],
-        display: ['Bricolage Grotesque', 'system-ui', 'sans-serif'],
+        sans: ['Outfit', 'Tajawal', 'system-ui', 'sans-serif'],
+        display: ['Bricolage Grotesque', 'Tajawal', 'system-ui', 'sans-serif'],
+        arabic: ['Tajawal', 'system-ui', 'sans-serif'],
       },
     },
   },

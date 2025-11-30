@@ -3,11 +3,11 @@
     <!-- Items info and page size -->
     <div class="flex items-center gap-4">
       <span class="text-sm text-slate-600 dark:text-slate-400">
-        Showing {{ startItem }}-{{ endItem }} of {{ totalItems }}
+        {{ 'PAGINATION.SHOWING' | translate:{ start: startItem, end: endItem, total: totalItems } }}
       </span>
       <div class="flex items-center gap-2">
         <label for="page-size" class="text-sm text-slate-600 dark:text-slate-400">
-          Per page:
+          {{ 'PAGINATION.PER_PAGE' | translate }}
         </label>
         <select 
           id="page-size"
@@ -26,8 +26,8 @@
         (click)="goToPrevious()"
         [disabled]="!canGoPrevious"
         class="pagination-btn"
-        aria-label="Go to previous page">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        [attr.aria-label]="'PAGINATION.PREVIOUS' | translate">
+        <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
         </svg>
       </button>
@@ -64,12 +64,11 @@
         (click)="goToNext()"
         [disabled]="!canGoNext"
         class="pagination-btn"
-        aria-label="Go to next page">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        [attr.aria-label]="'PAGINATION.NEXT' | translate">
+        <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
         </svg>
       </button>
     </nav>
   </div>
 </div>
-

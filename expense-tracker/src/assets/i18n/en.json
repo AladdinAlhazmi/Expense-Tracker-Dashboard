@@ -1,0 +1,115 @@
+{
+  "APP": {
+    "TITLE": "ExpenseTracker",
+    "DESCRIPTION": "Track your expenses, gain financial insights"
+  },
+  "NAV": {
+    "DASHBOARD": "Dashboard",
+    "EXPENSES": "Expenses",
+    "ADD_EXPENSE": "Add Expense"
+  },
+  "DASHBOARD": {
+    "TITLE": "Dashboard",
+    "SUBTITLE": "Overview of your expense analytics",
+    "TOTAL_EXPENSES": "Total Expenses",
+    "THIS_MONTH": "This Month",
+    "TRANSACTIONS": "Transactions",
+    "AVERAGE": "Average",
+    "CATEGORY_BREAKDOWN": "Spending by Category",
+    "MONTHLY_TREND": "Monthly Trend",
+    "RECENT_TRANSACTIONS": "Recent Transactions",
+    "VIEW_ALL": "View all",
+    "NO_DATA": "No expense data available",
+    "NO_RECENT": "No recent transactions",
+    "ADD_FIRST": "Add your first expense"
+  },
+  "EXPENSES": {
+    "TITLE": "Expenses",
+    "SUBTITLE": "Manage and track all your expenses",
+    "SEARCH_PLACEHOLDER": "Search expenses...",
+    "ALL_CATEGORIES": "All Categories",
+    "FILTERS": "Filters",
+    "CLEAR": "Clear",
+    "EXPORT": "Export",
+    "SHOWING": "Showing",
+    "OF": "of",
+    "EXPENSE": "expense",
+    "EXPENSES_PLURAL": "expenses",
+    "NO_MATCHING": "No matching expenses",
+    "NO_EXPENSES": "No expenses yet",
+    "TRY_ADJUSTING": "Try adjusting your filters or search term",
+    "GET_STARTED": "Get started by adding your first expense",
+    "CLEAR_FILTERS": "Clear Filters",
+    "PER_PAGE": "Per page:",
+    "DELETE_TITLE": "Delete Expense",
+    "DELETE_MESSAGE": "Are you sure you want to delete \"{{title}}\"? This action cannot be undone.",
+    "DELETE": "Delete",
+    "CANCEL": "Cancel"
+  },
+  "FORM": {
+    "ADD_TITLE": "Add New Expense",
+    "EDIT_TITLE": "Edit Expense",
+    "ADD_SUBTITLE": "Fill in the details to add a new expense",
+    "EDIT_SUBTITLE": "Update the expense details below",
+    "BACK": "Back to Expenses",
+    "TITLE_LABEL": "Title",
+    "TITLE_PLACEHOLDER": "e.g., Weekly groceries",
+    "CATEGORY_LABEL": "Category",
+    "CATEGORY_PLACEHOLDER": "Select a category",
+    "AMOUNT_LABEL": "Amount",
+    "DATE_LABEL": "Date",
+    "NOTE_LABEL": "Note",
+    "NOTE_OPTIONAL": "(optional)",
+    "NOTE_PLACEHOLDER": "Add any additional notes...",
+    "SAVE": "Add Expense",
+    "UPDATE": "Update Expense",
+    "REQUIRED": "required"
+  },
+  "VALIDATION": {
+    "REQUIRED": "{{field}} is required",
+    "MIN_LENGTH": "{{field}} must be at least {{length}} characters",
+    "MIN_VALUE": "{{field}} must be greater than 0",
+    "INVALID": "Invalid value"
+  },
+  "CATEGORIES": {
+    "Groceries": "Groceries",
+    "Transport": "Transport",
+    "Bills": "Bills",
+    "Entertainment": "Entertainment",
+    "Shopping": "Shopping",
+    "Health": "Health",
+    "Food & Dining": "Food & Dining",
+    "Travel": "Travel",
+    "Education": "Education",
+    "Other": "Other"
+  },
+  "TABLE": {
+    "TITLE": "Title",
+    "CATEGORY": "Category",
+    "AMOUNT": "Amount",
+    "DATE": "Date",
+    "ACTIONS": "Actions",
+    "EDIT": "Edit expense",
+    "DELETE": "Delete expense"
+  },
+  "PAGINATION": {
+    "SHOWING": "Showing {{start}}-{{end}} of {{total}}",
+    "PER_PAGE": "Per page:",
+    "PREVIOUS": "Go to previous page",
+    "NEXT": "Go to next page"
+  },
+  "FOOTER": {
+    "COPYRIGHT": "ExpenseTracker © {{year}}",
+    "TAGLINE": "Track your expenses, gain financial insights"
+  },
+  "THEME": {
+    "LIGHT": "Switch to light mode",
+    "DARK": "Switch to dark mode"
+  },
+  "LANGUAGE": {
+    "SWITCH": "Switch language",
+    "EN": "English",
+    "AR": "العربية"
+  }
+}
+

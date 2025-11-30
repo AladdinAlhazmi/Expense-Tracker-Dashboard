@@ -8,19 +8,19 @@
               (click)="onSort('title')"
               class="table-sort-btn"
               [class.active]="sortBy === 'title'">
-              Title
+              {{ 'TABLE.TITLE' | translate }}
               <svg *ngIf="sortBy === 'title'" class="w-4 h-4" [class.rotate-180]="sortDir === 'asc'" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
               </svg>
             </button>
           </th>
-          <th class="table-header">Category</th>
-          <th class="table-header text-right">
+          <th class="table-header">{{ 'TABLE.CATEGORY' | translate }}</th>
+          <th class="table-header text-end">
             <button 
               (click)="onSort('amount')"
               class="table-sort-btn justify-end"
               [class.active]="sortBy === 'amount'">
-              Amount
+              {{ 'TABLE.AMOUNT' | translate }}
               <svg *ngIf="sortBy === 'amount'" class="w-4 h-4" [class.rotate-180]="sortDir === 'asc'" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
               </svg>
@@ -31,13 +31,13 @@
               (click)="onSort('date')"
               class="table-sort-btn"
               [class.active]="sortBy === 'date'">
-              Date
+              {{ 'TABLE.DATE' | translate }}
               <svg *ngIf="sortBy === 'date'" class="w-4 h-4" [class.rotate-180]="sortDir === 'asc'" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
               </svg>
             </button>
           </th>
-          <th class="table-header text-right">Actions</th>
+          <th class="table-header text-end">{{ 'TABLE.ACTIONS' | translate }}</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
@@ -53,10 +53,10 @@
           </td>
           <td class="table-cell">
             <span [ngClass]="getCategoryClass(expense.category)">
-              {{ expense.category }}
+              {{ 'CATEGORIES.' + expense.category | translate }}
             </span>
           </td>
-          <td class="table-cell text-right">
+          <td class="table-cell text-end">
             <span class="font-semibold text-slate-900 dark:text-white">
               {{ expense.amount | currencyFormat }}
             </span>
@@ -64,12 +64,12 @@
           <td class="table-cell text-slate-600 dark:text-slate-400">
             {{ expense.date }}
           </td>
-          <td class="table-cell text-right">
+          <td class="table-cell text-end">
             <div class="flex items-center justify-end gap-1">
               <a 
                 [routerLink]="['/expenses', expense.id, 'edit']"
                 class="action-btn"
-                aria-label="Edit expense">
+                [attr.aria-label]="'TABLE.EDIT' | translate">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
                 </svg>
@@ -77,7 +77,7 @@
               <button 
                 (click)="onDelete(expense)"
                 class="action-btn text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20"
-                aria-label="Delete expense">
+                [attr.aria-label]="'TABLE.DELETE' | translate">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
                 </svg>
@@ -89,4 +89,3 @@
     </table>
   </div>
 </div>
-

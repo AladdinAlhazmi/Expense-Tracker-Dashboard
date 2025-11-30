@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
-import { UiStateService } from '@core/services';
+import { UiStateService, LanguageService, Language } from '@core/services';
 import { Subject, takeUntil, filter } from 'rxjs';
 
 @Component({
@@ -12,10 +12,13 @@ export class HeaderComponent implements OnInit, OnDestroy {
   isDarkMode = false;
   isMobileMenuOpen = false;
   currentRoute = '/';
+  currentLanguage: Language = 'en';
+  isRTL = false;
   private destroy$ = new Subject<void>();
 
   constructor(
     private uiStateService: UiStateService,
+    private languageService: LanguageService,
     private router: Router
   ) {}
 
@@ -24,6 +27,13 @@ export class HeaderComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(theme => {
         this.isDarkMode = theme.darkMode;
+      });
+
+    this.languageService.currentLanguage$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(lang => {
+        this.currentLanguage = lang;
+        this.isRTL = this.languageService.isRTL();
       });
 
     this.router.events
@@ -46,6 +56,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.uiStateService.toggleDarkMode();
   }
 
+  toggleLanguage(): void {
+    this.languageService.toggleLanguage();
+  }
+
   toggleMobileMenu(): void {
     this.isMobileMenuOpen = !this.isMobileMenuOpen;
   }
@@ -57,4 +71,3 @@ export class HeaderComponent implements OnInit, OnDestroy {
     return this.currentRoute.startsWith(route);
   }
 }
-

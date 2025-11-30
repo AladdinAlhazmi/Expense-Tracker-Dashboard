@@ -8,13 +8,12 @@
           </svg>
         </div>
         <span class="text-sm font-medium">
-          ExpenseTracker &copy; {{ currentYear }}
+          {{ 'FOOTER.COPYRIGHT' | translate:{ year: currentYear } }}
         </span>
       </div>
       <p class="text-sm text-slate-400 dark:text-slate-500">
-        Track your expenses, gain financial insights
+        {{ 'FOOTER.TAGLINE' | translate }}
       </p>
     </div>
   </div>
 </footer>
-
