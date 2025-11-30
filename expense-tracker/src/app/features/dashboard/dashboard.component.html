@@ -1,0 +1,44 @@
+<div class="min-h-screen py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-8 animate-fade-in">
+      <h1 class="text-3xl font-display font-bold text-slate-900 dark:text-white">
+        Dashboard
+      </h1>
+      <p class="mt-1 text-slate-600 dark:text-slate-400">
+        Overview of your expense analytics
+      </p>
+    </div>
+
+    <!-- Summary Cards -->
+    <app-summary-cards 
+      [summary]="summary"
+      class="animate-slide-up">
+    </app-summary-cards>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
+      <!-- Category Breakdown Chart -->
+      <app-category-chart 
+        [data]="categoryBreakdown"
+        class="animate-slide-up"
+        style="animation-delay: 100ms">
+      </app-category-chart>
+
+      <!-- Monthly Trend Chart -->
+      <app-trend-chart 
+        [data]="monthlyTrend"
+        class="animate-slide-up"
+        style="animation-delay: 150ms">
+      </app-trend-chart>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="mt-8 animate-slide-up" style="animation-delay: 200ms">
+      <app-recent-transactions 
+        [transactions]="recentTransactions">
+      </app-recent-transactions>
+    </div>
+  </div>
+</div>
+

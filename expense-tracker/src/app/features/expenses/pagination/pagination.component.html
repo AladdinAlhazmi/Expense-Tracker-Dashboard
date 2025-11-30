@@ -1,0 +1,75 @@
+<div class="card p-4">
+  <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+    <!-- Items info and page size -->
+    <div class="flex items-center gap-4">
+      <span class="text-sm text-slate-600 dark:text-slate-400">
+        Showing {{ startItem }}-{{ endItem }} of {{ totalItems }}
+      </span>
+      <div class="flex items-center gap-2">
+        <label for="page-size" class="text-sm text-slate-600 dark:text-slate-400">
+          Per page:
+        </label>
+        <select 
+          id="page-size"
+          [value]="pageSize"
+          (change)="onPageSizeChange($event)"
+          class="py-1.5 px-2 rounded-lg text-sm bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500">
+          <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Page Navigation -->
+    <nav class="flex items-center gap-1" aria-label="Pagination">
+      <!-- Previous Button -->
+      <button 
+        (click)="goToPrevious()"
+        [disabled]="!canGoPrevious"
+        class="pagination-btn"
+        aria-label="Go to previous page">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </button>
+
+      <!-- First Page -->
+      <button 
+        *ngIf="visiblePages[0] > 1"
+        (click)="goToPage(1)"
+        class="pagination-btn">
+        1
+      </button>
+      <span *ngIf="visiblePages[0] > 2" class="px-2 text-slate-400">...</span>
+
+      <!-- Visible Pages -->
+      <button 
+        *ngFor="let page of visiblePages"
+        (click)="goToPage(page)"
+        [class.pagination-btn-active]="page === currentPage"
+        class="pagination-btn">
+        {{ page }}
+      </button>
+
+      <!-- Last Page -->
+      <span *ngIf="visiblePages[visiblePages.length - 1] < totalPages - 1" class="px-2 text-slate-400">...</span>
+      <button 
+        *ngIf="visiblePages[visiblePages.length - 1] < totalPages"
+        (click)="goToPage(totalPages)"
+        class="pagination-btn">
+        {{ totalPages }}
+      </button>
+
+      <!-- Next Button -->
+      <button 
+        (click)="goToNext()"
+        [disabled]="!canGoNext"
+        class="pagination-btn"
+        aria-label="Go to next page">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</div>
+

@@ -1,0 +1,59 @@
+<div class="card p-6">
+  <div class="flex items-center justify-between mb-4">
+    <h3 class="text-lg font-semibold text-slate-900 dark:text-white">
+      Recent Transactions
+    </h3>
+    <a routerLink="/expenses" class="text-sm font-medium text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors">
+      View all
+      <svg class="inline-block w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+      </svg>
+    </a>
+  </div>
+
+  <div *ngIf="transactions.length > 0; else emptyState" class="space-y-3">
+    <div *ngFor="let expense of transactions" 
+         class="flex items-center justify-between p-3 rounded-xl bg-slate-50/50 dark:bg-slate-800/50 hover:bg-slate-100/50 dark:hover:bg-slate-700/50 transition-colors">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-white dark:bg-slate-700 shadow-sm flex items-center justify-center">
+          <svg class="w-5 h-5 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <p class="font-medium text-slate-900 dark:text-white truncate">
+            {{ expense.title }}
+          </p>
+          <div class="flex items-center gap-2 mt-0.5">
+            <span [ngClass]="getCategoryClass(expense.category)" class="text-xs">
+              {{ expense.category }}
+            </span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">
+              {{ expense.date }}
+            </span>
+          </div>
+        </div>
+      </div>
+      <span class="font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+        {{ expense.amount | currencyFormat }}
+      </span>
+    </div>
+  </div>
+  
+  <ng-template #emptyState>
+    <div class="py-8 text-center">
+      <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+        <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+        </svg>
+      </div>
+      <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">
+        No recent transactions
+      </p>
+      <a routerLink="/expenses/new" class="btn-primary">
+        Add your first expense
+      </a>
+    </div>
+  </ng-template>
+</div>
+

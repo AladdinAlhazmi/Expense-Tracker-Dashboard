@@ -1,0 +1,13 @@
+.pagination-btn {
+  @apply flex items-center justify-center w-9 h-9 rounded-lg text-sm font-medium;
+  @apply text-slate-600 dark:text-slate-400;
+  @apply hover:bg-slate-100 dark:hover:bg-slate-800;
+  @apply disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent;
+  @apply transition-colors;
+}
+
+.pagination-btn-active {
+  @apply bg-primary-600 text-white;
+  @apply hover:bg-primary-700 dark:hover:bg-primary-700;
+}
+

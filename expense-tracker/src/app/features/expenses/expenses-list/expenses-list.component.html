@@ -1,0 +1,122 @@
+<div class="min-h-screen py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 animate-fade-in">
+      <div>
+        <h1 class="text-3xl font-display font-bold text-slate-900 dark:text-white">
+          Expenses
+        </h1>
+        <p class="mt-1 text-slate-600 dark:text-slate-400">
+          Manage and track all your expenses
+        </p>
+      </div>
+      <a routerLink="/expenses/new" class="btn-primary self-start sm:self-auto">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        </svg>
+        Add Expense
+      </a>
+    </div>
+
+    <!-- Search and Filter Bar -->
+    <app-search-filter-bar
+      [searchKeyword]="uiState.searchKeyword"
+      [selectedCategory]="uiState.selectedCategory"
+      [dateFrom]="uiState.dateFrom"
+      [dateTo]="uiState.dateTo"
+      [hasActiveFilters]="hasActiveFilters()"
+      (searchChange)="onSearchChange($event)"
+      (categoryChange)="onCategoryChange($event)"
+      (dateRangeChange)="onDateRangeChange($event.from, $event.to)"
+      (clearFilters)="onClearFilters()"
+      (exportCsv)="onExportCsv()"
+      class="animate-slide-up">
+    </app-search-filter-bar>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="flex items-center justify-center py-16">
+      <div class="flex flex-col items-center gap-4">
+        <div class="w-10 h-10 border-4 border-primary-500 border-t-transparent rounded-full animate-spin"></div>
+        <p class="text-slate-500 dark:text-slate-400">Loading expenses...</p>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!isLoading && totalCount === 0" class="card p-12 text-center animate-fade-in mt-6">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+        <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+        </svg>
+      </div>
+      <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-2">
+        {{ hasActiveFilters() ? 'No matching expenses' : 'No expenses yet' }}
+      </h3>
+      <p class="text-slate-600 dark:text-slate-400 mb-6">
+        {{ hasActiveFilters() ? 'Try adjusting your filters or search term' : 'Get started by adding your first expense' }}
+      </p>
+      <div class="flex justify-center gap-3">
+        <button *ngIf="hasActiveFilters()" (click)="onClearFilters()" class="btn-secondary">
+          Clear Filters
+        </button>
+        <a routerLink="/expenses/new" class="btn-primary">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+          Add Expense
+        </a>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div *ngIf="!isLoading && totalCount > 0" class="mt-6 animate-slide-up">
+      <!-- Results summary -->
+      <div class="flex items-center justify-between mb-4">
+        <p class="text-sm text-slate-600 dark:text-slate-400">
+          Showing {{ paginatedExpenses.length }} of {{ totalCount }} expense{{ totalCount !== 1 ? 's' : '' }}
+        </p>
+      </div>
+
+      <!-- Desktop Table -->
+      <div class="hidden md:block">
+        <app-expense-table
+          [expenses]="paginatedExpenses"
+          [sortBy]="uiState.sortBy"
+          [sortDir]="uiState.sortDir"
+          (sortChange)="onSortChange($event)"
+          (deleteExpense)="openDeleteDialog($event)">
+        </app-expense-table>
+      </div>
+
+      <!-- Mobile Cards -->
+      <div class="md:hidden">
+        <app-expense-card-list
+          [expenses]="paginatedExpenses"
+          (deleteExpense)="openDeleteDialog($event)">
+        </app-expense-card-list>
+      </div>
+
+      <!-- Pagination -->
+      <app-pagination
+        [currentPage]="uiState.pagination.page"
+        [pageSize]="uiState.pagination.pageSize"
+        [totalItems]="totalCount"
+        [totalPages]="totalPages"
+        (pageChange)="onPageChange($event)"
+        (pageSizeChange)="onPageSizeChange($event)"
+        class="mt-6">
+      </app-pagination>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirmation Dialog -->
+<app-confirm-dialog
+  [isOpen]="deleteDialogOpen"
+  title="Delete Expense"
+  [message]="'Are you sure you want to delete &quot;' + (expenseToDelete?.title || '') + '&quot;? This action cannot be undone.'"
+  confirmText="Delete"
+  variant="danger"
+  (confirm)="confirmDelete()"
+  (cancel)="closeDeleteDialog()">
+</app-confirm-dialog>
+
