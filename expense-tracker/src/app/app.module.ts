@@ -12,8 +12,9 @@ import { DashboardModule } from './features/dashboard/dashboard.module';
 import { ExpensesModule } from './features/expenses/expenses.module';
 
 // AoT requires an exported function for factories
-const httpLoaderFactory: (http: HttpClient) => TranslateHttpLoader = (http: HttpClient) =>
-  new TranslateHttpLoader(http, './assets/i18n/', '.json');
+export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
 
 @NgModule({
   declarations: [
@@ -26,7 +27,7 @@ const httpLoaderFactory: (http: HttpClient) => TranslateHttpLoader = (http: Http
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
-        useFactory: httpLoaderFactory,
+        useFactory: HttpLoaderFactory,
         deps: [HttpClient]
       },
       defaultLanguage: 'en'

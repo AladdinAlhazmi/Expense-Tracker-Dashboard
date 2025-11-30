@@ -1,7 +1,7 @@
 {
   "APP": {
     "TITLE": "متتبع النفقات",
-    "DESCRIPTION": "تتبع نفقاتك واحصل على رؤى مالية"
+    "DESCRIPTION": "تتبع وتحليل نفقاتك"
   },
   "NAV": {
     "DASHBOARD": "لوحة التحكم",
@@ -10,16 +10,16 @@
   },
   "DASHBOARD": {
     "TITLE": "لوحة التحكم",
-    "SUBTITLE": "نظرة عامة على تحليلات النفقات",
+    "SUBTITLE": "نظرة عامة على تحليلات نفقاتك",
     "TOTAL_EXPENSES": "إجمالي النفقات",
     "THIS_MONTH": "هذا الشهر",
     "TRANSACTIONS": "المعاملات",
     "AVERAGE": "المتوسط",
     "CATEGORY_BREAKDOWN": "الإنفاق حسب الفئة",
     "MONTHLY_TREND": "الاتجاه الشهري",
-    "RECENT_TRANSACTIONS": "المعاملات الأخيرة",
+    "RECENT_TRANSACTIONS": "آخر المعاملات",
     "VIEW_ALL": "عرض الكل",
-    "NO_DATA": "لا توجد بيانات نفقات",
+    "NO_DATA": "لا توجد بيانات نفقات متاحة",
     "NO_RECENT": "لا توجد معاملات حديثة",
     "ADD_FIRST": "أضف نفقتك الأولى"
   },
@@ -28,19 +28,20 @@
     "SUBTITLE": "إدارة وتتبع جميع نفقاتك",
     "SEARCH_PLACEHOLDER": "البحث في النفقات...",
     "ALL_CATEGORIES": "جميع الفئات",
-    "FILTERS": "الفلاتر",
+    "FILTERS": "التصفية",
     "CLEAR": "مسح",
     "EXPORT": "تصدير",
+    "FROM": "من",
+    "TO": "إلى",
     "SHOWING": "عرض",
     "OF": "من",
     "EXPENSE": "نفقة",
     "EXPENSES_PLURAL": "نفقات",
-    "NO_MATCHING": "لا توجد نفقات مطابقة",
     "NO_EXPENSES": "لا توجد نفقات بعد",
-    "TRY_ADJUSTING": "حاول تعديل الفلاتر أو مصطلح البحث",
+    "NO_MATCHING": "لا توجد نفقات مطابقة",
+    "TRY_ADJUSTING": "جرب تعديل الفلاتر أو كلمة البحث",
     "GET_STARTED": "ابدأ بإضافة نفقتك الأولى",
     "CLEAR_FILTERS": "مسح الفلاتر",
-    "PER_PAGE": "لكل صفحة:",
     "DELETE_TITLE": "حذف النفقة",
     "DELETE_MESSAGE": "هل أنت متأكد من حذف \"{{title}}\"؟ لا يمكن التراجع عن هذا الإجراء.",
     "DELETE": "حذف",
@@ -49,11 +50,11 @@
   "FORM": {
     "ADD_TITLE": "إضافة نفقة جديدة",
     "EDIT_TITLE": "تعديل النفقة",
-    "ADD_SUBTITLE": "املأ التفاصيل لإضافة نفقة جديدة",
-    "EDIT_SUBTITLE": "حدّث تفاصيل النفقة أدناه",
-    "BACK": "العودة إلى النفقات",
+    "ADD_SUBTITLE": "أدخل التفاصيل لإضافة نفقة جديدة",
+    "EDIT_SUBTITLE": "قم بتحديث تفاصيل النفقة أدناه",
+    "BACK": "العودة للنفقات",
     "TITLE_LABEL": "العنوان",
-    "TITLE_PLACEHOLDER": "مثال: مشتريات الأسبوع",
+    "TITLE_PLACEHOLDER": "مثال: مشتريات أسبوعية",
     "CATEGORY_LABEL": "الفئة",
     "CATEGORY_PLACEHOLDER": "اختر فئة",
     "AMOUNT_LABEL": "المبلغ",
@@ -62,8 +63,22 @@
     "NOTE_OPTIONAL": "(اختياري)",
     "NOTE_PLACEHOLDER": "أضف أي ملاحظات إضافية...",
     "SAVE": "إضافة النفقة",
-    "UPDATE": "تحديث النفقة",
-    "REQUIRED": "مطلوب"
+    "UPDATE": "تحديث النفقة"
+  },
+  "TABLE": {
+    "TITLE": "العنوان",
+    "CATEGORY": "الفئة",
+    "AMOUNT": "المبلغ",
+    "DATE": "التاريخ",
+    "ACTIONS": "الإجراءات",
+    "EDIT": "تعديل",
+    "DELETE": "حذف"
+  },
+  "PAGINATION": {
+    "SHOWING": "عرض {{start}}-{{end}} من {{total}}",
+    "PER_PAGE": "لكل صفحة:",
+    "PREVIOUS": "الصفحة السابقة",
+    "NEXT": "الصفحة التالية"
   },
   "VALIDATION": {
     "REQUIRED": "{{field}} مطلوب",
@@ -83,33 +98,15 @@
     "Education": "التعليم",
     "Other": "أخرى"
   },
-  "TABLE": {
-    "TITLE": "العنوان",
-    "CATEGORY": "الفئة",
-    "AMOUNT": "المبلغ",
-    "DATE": "التاريخ",
-    "ACTIONS": "الإجراءات",
-    "EDIT": "تعديل النفقة",
-    "DELETE": "حذف النفقة"
-  },
-  "PAGINATION": {
-    "SHOWING": "عرض {{start}}-{{end}} من {{total}}",
-    "PER_PAGE": "لكل صفحة:",
-    "PREVIOUS": "الصفحة السابقة",
-    "NEXT": "الصفحة التالية"
-  },
   "FOOTER": {
     "COPYRIGHT": "متتبع النفقات © {{year}}",
-    "TAGLINE": "تتبع نفقاتك واحصل على رؤى مالية"
+    "TAGLINE": "تتبع نفقاتك، واحصل على رؤى مالية"
   },
   "THEME": {
-    "LIGHT": "التبديل إلى الوضع الفاتح",
-    "DARK": "التبديل إلى الوضع الداكن"
+    "DARK": "التبديل للوضع الداكن",
+    "LIGHT": "التبديل للوضع الفاتح"
   },
   "LANGUAGE": {
-    "SWITCH": "تغيير اللغة",
-    "EN": "English",
-    "AR": "العربية"
+    "SWITCH": "تبديل اللغة"
   }
 }
-

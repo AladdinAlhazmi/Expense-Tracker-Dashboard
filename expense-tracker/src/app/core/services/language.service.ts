@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 
 const LANGUAGE_KEY = 'expenses_language_v1';
 
@@ -22,28 +22,24 @@ export const LANGUAGES: LanguageConfig[] = [
   providedIn: 'root'
 })
 export class LanguageService {
-  private currentLanguageSubject = new BehaviorSubject<Language>('en');
-  public currentLanguage$ = this.currentLanguageSubject.asObservable();
+  private currentLangSubject = new BehaviorSubject<Language>('en');
+  public currentLang$ = this.currentLangSubject.asObservable();
 
   constructor(private translate: TranslateService) {
-    this.initializeLanguage();
+    this.initLanguage();
   }
 
-  private initializeLanguage(): void {
+  private initLanguage(): void {
     // Set available languages
     this.translate.addLangs(['en', 'ar']);
     this.translate.setDefaultLang('en');
 
-    // Load saved language or detect from browser
-    const savedLanguage = this.getSavedLanguage();
-    if (savedLanguage) {
-      this.setLanguage(savedLanguage);
-    } else {
-      // Detect browser language
-      const browserLang = this.translate.getBrowserLang();
-      const lang: Language = browserLang === 'ar' ? 'ar' : 'en';
-      this.setLanguage(lang);
-    }
+    // Load saved language or use browser language
+    const savedLang = this.getSavedLanguage();
+    const browserLang = this.translate.getBrowserLang();
+    const defaultLang = savedLang || (browserLang?.match(/en|ar/) ? browserLang as Language : 'en');
+
+    this.setLanguage(defaultLang);
   }
 
   private getSavedLanguage(): Language | null {
@@ -68,7 +64,7 @@ export class LanguageService {
 
   setLanguage(lang: Language): void {
     this.translate.use(lang);
-    this.currentLanguageSubject.next(lang);
+    this.currentLangSubject.next(lang);
     this.saveLanguage(lang);
     this.applyDirection(lang);
   }
@@ -80,7 +76,7 @@ export class LanguageService {
     document.documentElement.setAttribute('lang', lang);
     document.documentElement.setAttribute('dir', dir);
     
-    // Toggle RTL class for Tailwind
+    // Add or remove RTL class for Tailwind
     if (dir === 'rtl') {
       document.documentElement.classList.add('rtl');
     } else {
@@ -89,16 +85,15 @@ export class LanguageService {
   }
 
   getCurrentLanguage(): Language {
-    return this.currentLanguageSubject.value;
+    return this.currentLangSubject.value;
   }
 
-  getLanguageConfig(lang?: Language): LanguageConfig | undefined {
-    const code = lang || this.getCurrentLanguage();
-    return LANGUAGES.find(l => l.code === code);
+  getLanguageConfig(lang: Language): LanguageConfig | undefined {
+    return LANGUAGES.find(l => l.code === lang);
   }
 
-  isRTL(): boolean {
-    return this.getLanguageConfig()?.dir === 'rtl';
+  getAllLanguages(): LanguageConfig[] {
+    return LANGUAGES;
   }
 
   toggleLanguage(): void {
@@ -107,8 +102,7 @@ export class LanguageService {
     this.setLanguage(newLang);
   }
 
-  getAvailableLanguages(): LanguageConfig[] {
-    return LANGUAGES;
+  isRtl(): boolean {
+    return this.getCurrentLanguage() === 'ar';
   }
 }
-

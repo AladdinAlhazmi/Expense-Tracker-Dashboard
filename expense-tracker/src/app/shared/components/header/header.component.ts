@@ -29,11 +29,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
         this.isDarkMode = theme.darkMode;
       });
 
-    this.languageService.currentLanguage$
+    this.languageService.currentLang$
       .pipe(takeUntil(this.destroy$))
-      .subscribe(lang => {
+      .subscribe((lang: Language) => {
         this.currentLanguage = lang;
-        this.isRTL = this.languageService.isRTL();
+        this.isRTL = this.languageService.isRtl();
       });
 
     this.router.events

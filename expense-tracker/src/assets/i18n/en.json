@@ -1,7 +1,7 @@
 {
   "APP": {
-    "TITLE": "ExpenseTracker",
-    "DESCRIPTION": "Track your expenses, gain financial insights"
+    "TITLE": "Expense Tracker",
+    "DESCRIPTION": "Track and analyze your expenses"
   },
   "NAV": {
     "DASHBOARD": "Dashboard",
@@ -31,16 +31,17 @@
     "FILTERS": "Filters",
     "CLEAR": "Clear",
     "EXPORT": "Export",
+    "FROM": "From",
+    "TO": "To",
     "SHOWING": "Showing",
     "OF": "of",
     "EXPENSE": "expense",
     "EXPENSES_PLURAL": "expenses",
-    "NO_MATCHING": "No matching expenses",
     "NO_EXPENSES": "No expenses yet",
+    "NO_MATCHING": "No matching expenses",
     "TRY_ADJUSTING": "Try adjusting your filters or search term",
     "GET_STARTED": "Get started by adding your first expense",
     "CLEAR_FILTERS": "Clear Filters",
-    "PER_PAGE": "Per page:",
     "DELETE_TITLE": "Delete Expense",
     "DELETE_MESSAGE": "Are you sure you want to delete \"{{title}}\"? This action cannot be undone.",
     "DELETE": "Delete",
@@ -62,8 +63,22 @@
     "NOTE_OPTIONAL": "(optional)",
     "NOTE_PLACEHOLDER": "Add any additional notes...",
     "SAVE": "Add Expense",
-    "UPDATE": "Update Expense",
-    "REQUIRED": "required"
+    "UPDATE": "Update Expense"
+  },
+  "TABLE": {
+    "TITLE": "Title",
+    "CATEGORY": "Category",
+    "AMOUNT": "Amount",
+    "DATE": "Date",
+    "ACTIONS": "Actions",
+    "EDIT": "Edit",
+    "DELETE": "Delete"
+  },
+  "PAGINATION": {
+    "SHOWING": "Showing {{start}}-{{end}} of {{total}}",
+    "PER_PAGE": "Per page:",
+    "PREVIOUS": "Previous page",
+    "NEXT": "Next page"
   },
   "VALIDATION": {
     "REQUIRED": "{{field}} is required",
@@ -83,33 +98,15 @@
     "Education": "Education",
     "Other": "Other"
   },
-  "TABLE": {
-    "TITLE": "Title",
-    "CATEGORY": "Category",
-    "AMOUNT": "Amount",
-    "DATE": "Date",
-    "ACTIONS": "Actions",
-    "EDIT": "Edit expense",
-    "DELETE": "Delete expense"
-  },
-  "PAGINATION": {
-    "SHOWING": "Showing {{start}}-{{end}} of {{total}}",
-    "PER_PAGE": "Per page:",
-    "PREVIOUS": "Go to previous page",
-    "NEXT": "Go to next page"
-  },
   "FOOTER": {
     "COPYRIGHT": "ExpenseTracker © {{year}}",
     "TAGLINE": "Track your expenses, gain financial insights"
   },
   "THEME": {
-    "LIGHT": "Switch to light mode",
-    "DARK": "Switch to dark mode"
+    "DARK": "Switch to dark mode",
+    "LIGHT": "Switch to light mode"
   },
   "LANGUAGE": {
-    "SWITCH": "Switch language",
-    "EN": "English",
-    "AR": "العربية"
+    "SWITCH": "Switch language"
   }
 }
-
