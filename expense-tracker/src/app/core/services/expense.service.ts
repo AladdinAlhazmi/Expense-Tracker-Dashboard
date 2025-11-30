@@ -37,11 +37,92 @@ export class ExpenseService {
         if (Array.isArray(expenses)) {
           this.expensesSubject.next(expenses);
         }
+      } else {
+        // Initialize with mock data on first load (empty LocalStorage)
+        this.initializeMockData();
       }
     } catch (error) {
       console.error('Error loading expenses from storage:', error);
       this.expensesSubject.next([]);
     }
+  }
+
+  private initializeMockData(): void {
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    const currentMonth = String(now.getMonth() + 1).padStart(2, '0');
+    
+    // Generate dates for the current month and previous month
+    const mockExpenses: Expense[] = [
+      {
+        id: 1,
+        title: 'Groceries',
+        category: 'Groceries',
+        amount: 45.20,
+        date: `${currentYear}-${currentMonth}-10`,
+        createdAt: `${currentYear}-${currentMonth}-10T08:30:00Z`
+      },
+      {
+        id: 2,
+        title: 'Taxi',
+        category: 'Transport',
+        amount: 12.50,
+        date: `${currentYear}-${currentMonth}-11`,
+        createdAt: `${currentYear}-${currentMonth}-11T09:15:00Z`
+      },
+      {
+        id: 3,
+        title: 'Restaurant Dinner',
+        category: 'Food & Dining',
+        amount: 85.00,
+        date: `${currentYear}-${currentMonth}-12`,
+        note: 'Team dinner celebration',
+        createdAt: `${currentYear}-${currentMonth}-12T19:30:00Z`
+      },
+      {
+        id: 4,
+        title: 'Electricity Bill',
+        category: 'Bills',
+        amount: 120.50,
+        date: `${currentYear}-${currentMonth}-05`,
+        createdAt: `${currentYear}-${currentMonth}-05T10:00:00Z`
+      },
+      {
+        id: 5,
+        title: 'Movie Tickets',
+        category: 'Entertainment',
+        amount: 35.00,
+        date: `${currentYear}-${currentMonth}-15`,
+        createdAt: `${currentYear}-${currentMonth}-15T20:00:00Z`
+      },
+      {
+        id: 6,
+        title: 'Bus Pass',
+        category: 'Transport',
+        amount: 50.00,
+        date: `${currentYear}-${currentMonth}-01`,
+        createdAt: `${currentYear}-${currentMonth}-01T07:00:00Z`
+      },
+      {
+        id: 7,
+        title: 'Pharmacy',
+        category: 'Health',
+        amount: 28.75,
+        date: `${currentYear}-${currentMonth}-08`,
+        createdAt: `${currentYear}-${currentMonth}-08T14:20:00Z`
+      },
+      {
+        id: 8,
+        title: 'Coffee Shop',
+        category: 'Food & Dining',
+        amount: 15.50,
+        date: `${currentYear}-${currentMonth}-20`,
+        createdAt: `${currentYear}-${currentMonth}-20T09:45:00Z`
+      }
+    ];
+
+    this.expensesSubject.next(mockExpenses);
+    this.saveToStorage();
   }
 
   private saveToStorage(): void {
